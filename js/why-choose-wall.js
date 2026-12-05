@@ -54,11 +54,11 @@ const VL_WHY_PILLARS = [
   },
   {
     index: '06',
-    title: 'Victor Whohlers',
+    title: 'Victor Wohlers',
     role: 'CO-FOUNDER',
     desc: '',
     src: 'assets/images/victor.jpg',
-    alt: 'Victor Whohlers — Co-Founder VL Tech',
+    alt: 'Victor Wohlers — Co-Founder VL Tech',
   },
   {
     index: '07',

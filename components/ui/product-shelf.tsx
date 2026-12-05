@@ -262,7 +262,7 @@ export const DEFAULT_PRODUCTS: VLTechService[] = [
     category: 'Liderança Técnica & Squads Ágeis',
     tagline: 'Engenheiros seniores e liderança estratégica guiando seu roadmap tecnológico e execução.',
     description:
-      'Tenha o calibre técnico dos co-fundadores Luiz Gabriel e Victor Whohlers liderando sua infraestrutura, recrutamento técnico, arquitetura de sistemas e entrega contínua com sprints semanais.',
+      'Tenha o calibre técnico dos co-fundadores Luiz Gabriel e Victor Wohlers liderando sua infraestrutura, recrutamento técnico, arquitetura de sistemas e entrega contínua com sprints semanais.',
     fullOverview:
       'Substitua contratações lentas e custos astronômicos de CLT por um squad de elite que entra operando no primeiro dia. Governança, code reviews rigorosos, segurança da informação e aceleração real de produto para startups e médias empresas em expansão.',
     deliverables: [

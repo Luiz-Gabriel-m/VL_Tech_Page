@@ -15,7 +15,7 @@ import { initLoader } from './loader.js?v=7.6';
 import { initSound } from './sound.js';
 import { initCustomCursor } from './cursor.js?v=9.2';
 import { initNavigation } from './navigation.js?v=7.6';
-import { initFounderSwitch } from './founder-switch.js?v=1.2';
+import { initFounderSwitch } from './founder-switch.js?v=1.3';
 import { initFAQ } from './faq.js';
 import { initFooter } from './footer.js?v=7.6';
 import { initReveal } from './animations/reveal.js?v=1.1';
@@ -28,8 +28,8 @@ import { initResponsiveShowcase } from './responsive-showcase.js?v=9.0';
 import { initDiferenciaisTunnel } from './diferenciais-tunnel.js?v=9.1';
 import { initAutomacaoPortal } from './automacao-portal.js?v=9.2';
 import { initAutomacaoRobot } from './automacao-robot-3d.js?v=9.2';
-import { initWhyChooseWall } from './why-choose-wall.js?v=8.5';
-import { initBadge3D } from './badge-3d.js?v=9.0';
+import { initWhyChooseWall } from './why-choose-wall.js?v=8.6';
+import { initBadge3D } from './badge-3d.js?v=9.1';
 
 /**
  * Módulos essenciais — funcionam mesmo se o GSAP não carregar.

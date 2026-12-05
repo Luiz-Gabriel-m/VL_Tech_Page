@@ -44,7 +44,7 @@ Esta landing page oficial combina estética editorial minimalista no tema exclus
 6. **🎡 Produtos VL Tech — Roda 3D Auto-Animada (`#produtos`)**  
    Anel 360° (`PRODUTOS VL`) que abre automaticamente no tambor 3D curvo com Play/Pause e exibe 8 produtos reais conectados às seções da página — incluindo abertura direta do modo correspondente no Robô 3D (`js/partners-tech.js`, `css/sections/partners-wheel.css`).
 7. **🪪 Co-Founders 3D Access (`#socios-scrolly`)**  
-   Crachá 3D com física real de pêndulo e giro 180° entre **Luiz Gabriel** e **Victor Whohlers** (`js/badge-3d.js`, `css/sections/founders-badge.css`).
+   Crachá 3D com física real de pêndulo e giro 180° entre **Luiz Gabriel** e **Victor Wohlers** (`js/badge-3d.js`, `css/sections/founders-badge.css`).
 8. **🕹️ FAQ Editorial & Rodapé Pixel-Pong (`#rodape`)**  
    Acordeão técnico acessível (`#faq`), contatos diretos, animação Pixel-Pong interativa em `<canvas>` (`js/footer-pong.js`) e Voltar ao Topo suave (`js/footer.js`).
 
@@ -121,7 +121,7 @@ O projeto é 100% estático (zero build obrigatório) e pronto para deploy cont�
 
 <div align="center">
 
-| **Luiz Gabriel** | **Victor Whohlers** |
+| **Luiz Gabriel** | **Victor Wohlers** |
 | :---: | :---: |
 | *Co-Founder* | *Co-Founder* |
 

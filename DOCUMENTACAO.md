@@ -7,7 +7,7 @@
 
 ## 1. O Que É o Projeto
 
-A **`VL_Tech_Page`** é a landing page institucional e vitrine interativa de conversão da **VL Tech** — estúdio de engenharia de software liderado pelos co-fundadores **Luiz Gabriel** (*Front-end, 3D & Automações*) e **Victor Whohlers** (*Back-end, Cloud & Segurança*).
+A **`VL_Tech_Page`** é a landing page institucional e vitrine interativa de conversão da **VL Tech** — estúdio de engenharia de software liderado pelos Co-Founders **Luiz Gabriel** e **Victor Wohlers**.
 
 O site foi projetado como uma **experiência editorial/Awwwards em 60/120fps** sem bundler obrigatório (100% estático, deploy imediato na Vercel), unindo:
 - **Identidade visual proprietária:** tema escuro **Black, White & Crimson** (`#0A0A0C`, `#111114`, `#F8F8FC`, `#FF1E26`) com tipografias `Anton`, `Syne`, `Inter`, `Mona Sans`, `JetBrains Mono` e `Monument Extended`.
@@ -30,7 +30,7 @@ O site foi projetado como uma **experiência editorial/Awwwards em 60/120fps** s
 | 4 | `#automacao` | **Automação & IA — Glyph Portal + Robô 3D** | `css/sections/automacao-portal.css` · `js/automacao-portal.js` · `js/automacao-robot-3d.js` | Glyph Portal (`AUTOMAÇÃO`) dando zoom por dentro da letra até preencher 100% da tela com handoff GPU revelando o Robô 3D Three.js Studio PBR (`PMREMGenerator`), arrastável em 360°, 4 abas reais (`Instagram 24/7`, `WhatsApp IA`, `CRM & Leads`, `Backoffice IA`), olhos de coração 3D (`HeartCurve` + `Raycaster`) e botão **Testar Ação** |
 | 5 | `#porque-escolher` | **Por Que Nos Escolher — Mural Editorial** | `css/sections/why-choose-wall.css` · `js/why-choose-wall.js` | Título inicial que some ao rolar + 8 pilares (6 artes Nano Banana + 2 retratos reais dos sócios) com **texto solto ao lado fora da caixa do card**, surgindo e sumindo junto com a imagem |
 | 6 | `#produtos` | **Produtos VL Tech — Roda 3D Auto-Animada** | `css/sections/partners-wheel.css` · `js/partners-tech.js` | Anel 360° que abre automaticamente no tambor 3D curvo (com Play/Pause), exibindo 8 produtos reais conectados às seções e aos modos do Robô 3D |
-| 7 | `#socios-scrolly` | **Co-Founders 3D Access — Crachá Pêndulo** | `css/sections/founders-badge.css` · `js/badge-3d.js` | Crachá 3D pendular com física de balanço, arrasto e giro 180° entre Luiz Gabriel e Victor Whohlers + colunas flutuantes sincronizadas |
+| 7 | `#socios-scrolly` | **Co-Founders 3D Access — Crachá Pêndulo** | `css/sections/founders-badge.css` · `js/badge-3d.js` | Crachá 3D pendular com física de balanço, arrasto e giro 180° entre Luiz Gabriel e Victor Wohlers |
 | 8 | `#rodape` | **FAQ Editorial + Rodapé + Pixel-Pong** | `css/sections/footer-pong.css` · `js/faq.js` · `js/footer.js` · `js/footer-pong.js` | Acordeão acessível (`#faq`), contatos diretos, animação Pixel-Pong em `<canvas>` reiniciável ao clique e botão Voltar ao Topo |
 
 ### Módulos Transversais (Core)

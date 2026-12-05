@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VL Tech — Framed Agency Brand Plaque (3D Studio Display)</title>
+  <meta name="description" content="Exclusive 3D framed digital agency brand plaque for VL Tech featuring brushed metal plaques, handwritten signature, museum glass, and interactive Three.js PBR lighting.">
+  <meta name="theme-color" content="#08080B">
+
+  <link rel="icon" type="image/jpeg" href="../assets/logo/vl-logo.jpg">
+
+  <!-- Fonts: Inter (clean sans), Syne (tech display), JetBrains Mono (telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (static stylesheet via jsDelivr — CSP-safe, zero inline eval) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <!-- Custom Studio Styles -->
+  <link rel="stylesheet" href="styles.css?v=1.0">
+
+  <!-- Three.js r160 with SRI -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+    integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+</head>
+<body class="bg-studio text-white antialiased overflow-hidden select-none">
+
+  <!-- Ambient Gallery Wall Backdrop -->
+  <div class="gallery-wall" aria-hidden="true">
+    <div class="gallery-wall__vignette"></div>
+    <div class="gallery-wall__spot"></div>
+  </div>
+
+  <!-- Top Editorial Bar -->
+  <header class="fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-6 py-5 md:px-10 pointer-events-none">
+    <div class="flex items-center space-x-3 pointer-events-auto">
+      <span class="vl-dot" aria-hidden="true"></span>
+      <div class="flex flex-col">
+        <span class="font-display text-sm tracking-widest uppercase text-white">VL Tech</span>
+        <span class="font-mono text-xs tracking-widest uppercase text-gray-400">Archival Brand Plaque · 01 / 01</span>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-3 pointer-events-auto">
+      <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full border border-white border-opacity-10 bg-black bg-opacity-40 font-mono text-xs tracking-wider text-gray-300">
+        DRAG TO INSPECT · SCROLL TO ZOOM
+      </span>
+      <a href="../index.html" class="hud-link px-3.5 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase">
+        ← VL Tech
+      </a>
+    </div>
+  </header>
+
+  <!-- Main 3D Three.js Interactive Stage -->
+  <main class="relative z-10 w-screen h-screen flex items-center justify-center">
+    <div id="plaqueStage" class="relative w-full h-full flex items-center justify-center" role="region" aria-label="Interactive 3D framed VL Tech brand plaque">
+      <canvas id="plaqueCanvas" class="w-full h-full block cursor-grab"></canvas>
+
+      <!-- Graceful HTML/CSS Fallback (only revealed if WebGL is unavailable) -->
+      <section id="plaqueFallback" class="plaque-fallback hidden" aria-label="VL Tech Brand Plaque static view">
+        <div class="fallback-frame">
+          <div class="fallback-mat">
+            <div class="fallback-left-panel">
+              <div class="fallback-schematic-grid"></div>
+              <div class="fallback-schematic-mark">
+                <span class="font-mono text-xs tracking-widest text-red-500">SYS // ARCHIVE</span>
+                <span class="font-display text-4xl tracking-tight text-white mt-2">VL</span>
+                <span class="font-mono text-xs tracking-widest text-gray-400 mt-1">DIGITAL ENGINEERING</span>
+              </div>
+            </div>
+            <div class="fallback-right-stack">
+              <div class="fallback-metal-plaque fallback-metal-plaque--top">
+                <span class="fallback-created-by">Created by</span>
+                <svg class="fallback-sig-svg" viewBox="0 0 420 130" fill="none" aria-label="Handwritten VL Tech signature">
+                  <path d="M36 32 C44 68 54 100 62 104 C74 86 98 46 118 22 C110 56 96 96 92 106 C106 104 128 96 146 88" stroke="#111216" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M164 46 C192 40 226 34 252 34 M202 38 C196 66 188 94 186 106" stroke="#111216" stroke-width="4.4" stroke-linecap="round"/>
+                  <path d="M214 82 C230 82 246 72 244 64 C240 58 222 66 218 82 C216 94 230 98 248 92 C258 88 264 78 274 72 C264 78 258 92 268 96 C278 99 294 86 306 68 C312 52 318 32 322 24 C314 54 304 84 300 96 C308 82 322 72 330 76 C336 80 330 94 342 94 C354 94 368 84 384 74" stroke="#111216" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M58 114 C146 104 264 102 386 112" stroke="#b91c1c" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div class="fallback-metal-plaque fallback-metal-plaque--bottom">
+                <span class="fallback-brand-word">VL Tech</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Bottom Interactive Studio Dock -->
+  <footer class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-20 w-max max-w-full px-4">
+    <div class="studio-dock flex flex-wrap items-center justify-center gap-2 px-3 py-2 rounded-2xl">
+      <div class="flex items-center space-x-1 pr-2 border-r border-white border-opacity-10" role="group" aria-label="Studio lighting presets">
+        <button type="button" class="dock-btn is-active" data-light="gallery" aria-pressed="true">Gallery Spot</button>
+        <button type="button" class="dock-btn" data-light="silver" aria-pressed="false">Studio Silver</button>
+        <button type="button" class="dock-btn" data-light="crimson" aria-pressed="false">Crimson Rim</button>
+      </div>
+
+      <button type="button" id="replaySigBtn" class="dock-btn dock-btn--accent">
+        Replay Signature
+      </button>
+
+      <button type="button" id="toggleGlassBtn" class="dock-btn is-active" aria-pressed="true">
+        Glass: ON
+      </button>
+
+      <button type="button" id="resetViewBtn" class="dock-btn">
+        Reset View
+      </button>
+    </div>
+  </footer>
+
+  <script type="module" src="main.js?v=1.0"></script>
+</body>
+</html>

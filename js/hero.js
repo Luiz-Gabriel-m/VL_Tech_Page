@@ -1,6 +1,6 @@
 /* ==========================================================================
    SÓCIOS (#socios-scrolly) — Co-Founder Scrollytelling Pin
-   Victor Whohlers (V) → Luiz Gabriel (L)
+   Victor Wohlers (V) → Luiz Gabriel (L)
 
    DESKTOP (≥ 993px de largura, ≥ 620px de altura, sem reduced-motion):
    - A seção inteira é pinada (pin: true, scrub: 1) por 160vh de rolagem.
@@ -171,7 +171,7 @@ export function initHero() {
     }
 
     // Transição lateral suave entre os dois sócios:
-    // 1. Saída lateral de Victor Whohlers para a esquerda (0.34 → 0.48)
+    // 1. Saída lateral de Victor Wohlers para a esquerda (0.34 → 0.48)
     tl.to(victorText, { x: -45, autoAlpha: 0, duration: 0.11, stagger: 0.008, ease: 'power2.in' }, 0.34);
     if (victorPortrait) {
       tl.to(victorPortrait, { x: -35, scale: 0.95, autoAlpha: 0, duration: 0.13, ease: 'power2.in' }, 0.35);

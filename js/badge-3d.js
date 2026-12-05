@@ -1,7 +1,7 @@
 /* ==========================================================================
    3D ID BADGE (CRACHÁ) — CO-FOUNDERS SHOWCASE
    Crachá Ultra-Limpo (Foto Grande, Nome e Cargo: Co-Founder)
-   Luiz Gabriel (Frente / 0°) ⇄ Victor Whohlers (Verso / 180°)
+   Luiz Gabriel (Frente / 0°) ⇄ Victor Wohlers (Verso / 180°)
 
    - Pêndulo Físico com gravidade, inércia, arrasto e arremesso (drag-to-throw)
    - Rotação 3D axial com GSAP 3 easing suave
@@ -21,7 +21,7 @@ const FOUNDERS_DATA = {
   },
   back: {
     key: 'victor',
-    name: 'VICTOR WHOHLERS',
+    name: 'VICTOR WOHLERS',
     role: 'Co-Founder',
     flipBtnLabel: 'GIRAR PARA LUIZ (FRENTE)',
     targetAngle: 180,

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   FOUNDER SWITCH — Alternância dinâmica entre Luiz Gabriel & Victor Whohlers
+   FOUNDER SWITCH — Alternância dinâmica entre Luiz Gabriel & Victor Wohlers
    Hero de Alta Performance VL Tech com Tipografia Gigante em Camadas,
    Conexão Conceitual das Iniciais (L & V) e Retratos com Glow Vermelho.
    ========================================================================== */
@@ -47,16 +47,16 @@ export function initFounderSwitch() {
     },
     victor: {
       key: 'victor',
-      buttonLabel: 'VICTOR WHOHLERS',
-      fullName: 'VICTOR WHOHLERS',
+      buttonLabel: 'VICTOR WOHLERS',
+      fullName: 'VICTOR WOHLERS',
       initial: 'V',
-      remainingName: 'ICTOR WHOHLERS',
+      remainingName: 'ICTOR WOHLERS',
       outlineTitle: 'Co-Founder',
       justificationTitle: 'CO-FOUNDER',
       justificationPillars: 'Co-Founder',
       badgeTag: 'CO-FOUNDER',
       specialty: 'Co-Founder',
-      partnerBadgeName: 'Victor Whohlers · Co-Founder',
+      partnerBadgeName: 'Victor Wohlers · Co-Founder',
       metaRole: 'Co-Founder',
       bgLetter: 'V', // O 'V' oficial de Victor da VL Tech por trás
       image: 'assets/images/victor.jpg',
