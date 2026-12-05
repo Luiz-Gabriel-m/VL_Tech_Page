@@ -8,7 +8,7 @@
    - Inicia o loop apenas após o preloader liberar o Hero (renderiza 1 frame inicial)
    ========================================================================== */
 
-import { LOADER_COMPLETE_EVENT } from './loader.js?v=7.5';
+import { LOADER_COMPLETE_EVENT } from './loader.js?v=7.6';
 
 export function initTechHero() {
   const canvas = document.getElementById('techHeroCanvas');
@@ -27,15 +27,21 @@ export function initTechHero() {
   let heroWidth = heroSection.clientWidth || window.innerWidth;
   let heroHeight = heroSection.clientHeight || window.innerHeight;
 
-  // Configurações otimizadas do Renderer
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: false,
-    alpha: true,
-    powerPreference: 'high-performance',
-    stencil: false,
-    depth: false,
-  });
+  // Configurações otimizadas do Renderer (com fallback seguro se WebGL estiver indisponível)
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: false,
+      alpha: true,
+      powerPreference: 'high-performance',
+      stencil: false,
+      depth: false,
+    });
+  } catch (err) {
+    console.warn('[tech-hero-3d] WebGL indisponível neste dispositivo:', err);
+    return null;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(heroWidth, heroHeight, false);
 
@@ -304,6 +310,17 @@ export function initTechHero() {
     }, 120);
   };
 
+  const onContextLost = (e) => {
+    e.preventDefault();
+    stopLoop();
+  };
+  const onContextRestored = () => {
+    renderOnce();
+    startLoop();
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+  canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
   window.addEventListener('resize', onResize, { passive: true });
 
   return {
@@ -313,6 +330,8 @@ export function initTechHero() {
       window.removeEventListener('mousemove', onMouseMove);
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       observer.disconnect();
       renderer.dispose();
       particleGeometry.dispose();

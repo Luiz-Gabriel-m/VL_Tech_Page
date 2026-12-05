@@ -25,7 +25,7 @@ export function initFounderSwitch() {
   const aboutQuote = document.getElementById('aboutQuote');
   const aboutDesc = document.getElementById('aboutDesc');
 
-  // Dados completos e precisos dos Sócios
+  // Dados dos Sócios (somente nome e cargo: Co-Founder)
   const founders = {
     luiz: {
       key: 'luiz',
@@ -33,17 +33,17 @@ export function initFounderSwitch() {
       fullName: 'LUIZ GABRIEL',
       initial: 'L',
       remainingName: 'UIZ GABRIEL',
-      outlineTitle: 'Especialista em Front-end, Arquitetura Web e Automações',
-      justificationTitle: 'CONEXÃO VL TECH: FRONT-END',
-      justificationPillars: 'Layout · Lógica · Liderança Técnica no front',
-      badgeTag: 'FRONT-END',
-      specialty: 'Arquitetura Front & Automação',
-      partnerBadgeName: 'Luiz Gabriel · Co-founder',
-      metaRole: 'Front-end, Arquitetura Web & Automações',
+      outlineTitle: 'Co-Founder',
+      justificationTitle: 'CO-FOUNDER',
+      justificationPillars: 'Co-Founder',
+      badgeTag: 'CO-FOUNDER',
+      specialty: 'Co-Founder',
+      partnerBadgeName: 'Luiz Gabriel · Co-Founder',
+      metaRole: 'Co-Founder',
       bgLetter: 'V', // O 'V' da marca VL Tech conectado por trás
       image: 'assets/images/rosto.jpg',
-      quote: 'Cada linha de código é um diálogo entre precisão cirúrgica e arquitetura visual imersiva.',
-      desc: 'Co-fundador da VL Tech, especialista em engenharia front-end de alta performance, design systems escaláveis e automações inteligentes.'
+      quote: '',
+      desc: 'Co-Founder'
     },
     victor: {
       key: 'victor',
@@ -51,17 +51,17 @@ export function initFounderSwitch() {
       fullName: 'VICTOR WHOHLERS',
       initial: 'V',
       remainingName: 'ICTOR WHOHLERS',
-      outlineTitle: 'Especialista em Back-end, Cloud & Lógica de Sistemas',
-      justificationTitle: 'CONEXÃO VL TECH: BACK-END',
-      justificationPillars: 'Virtualização · Volumes de Dados · Visão Sistêmica no back',
-      badgeTag: 'BACK-END',
-      specialty: 'Back-end, Cloud & Lógica de Sistemas',
-      partnerBadgeName: 'Victor Whohlers · Co-founder',
-      metaRole: 'Back-end, Cloud & Lógica de Sistemas',
+      outlineTitle: 'Co-Founder',
+      justificationTitle: 'CO-FOUNDER',
+      justificationPillars: 'Co-Founder',
+      badgeTag: 'CO-FOUNDER',
+      specialty: 'Co-Founder',
+      partnerBadgeName: 'Victor Whohlers · Co-Founder',
+      metaRole: 'Co-Founder',
       bgLetter: 'V', // O 'V' oficial de Victor da VL Tech por trás
       image: 'assets/images/victor.jpg',
-      quote: 'Robustez, escalabilidade extrema e inteligência aplicada nos bastidores da sua operação.',
-      desc: 'Co-fundador da VL Tech, especialista em engenharia de software distribuída, bancos de dados escaláveis e arquitetura cloud de alto volume.'
+      quote: '',
+      desc: 'Co-Founder'
     }
   };
 
@@ -131,8 +131,8 @@ export function initFounderSwitch() {
       }
 
       // Seção Sobre / Bio
-      if (aboutFounderName) aboutFounderName.textContent = `${data.fullName} — Co-founder & ${data.specialty}`;
-      if (aboutQuote) aboutQuote.innerHTML = data.quote;
+      if (aboutFounderName) aboutFounderName.textContent = `${data.fullName} — Co-Founder`;
+      if (aboutQuote) aboutQuote.textContent = data.quote;
       if (aboutDesc) aboutDesc.textContent = data.desc;
 
       if (animate) {

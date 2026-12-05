@@ -123,8 +123,7 @@ O projeto é 100% estático (zero build obrigatório) e pronto para deploy cont�
 
 | **Luiz Gabriel** | **Victor Whohlers** |
 | :---: | :---: |
-| *Co-Founder & Front-end Architect* | *Co-Founder & Cloud Architect* |
-| **Expertise:** Front-end, Landing Pages 3D (Three.js/GSAP) & Automações | **Expertise:** Back-end, Arquitetura Cloud, Microsserviços & Segurança |
+| *Co-Founder* | *Co-Founder* |
 
 </div>
 

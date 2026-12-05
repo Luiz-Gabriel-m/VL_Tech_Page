@@ -1,11 +1,10 @@
 /* ==========================================================================
    3D ID BADGE (CRACHÁ) — CO-FOUNDERS SHOWCASE
-   Crachá Ultra-Limpo (Acesso, Foto Grande, Nome e Função) + Painéis Laterais
+   Crachá Ultra-Limpo (Foto Grande, Nome e Cargo: Co-Founder)
    Luiz Gabriel (Frente / 0°) ⇄ Victor Whohlers (Verso / 180°)
 
    - Pêndulo Físico com gravidade, inércia, arrasto e arremesso (drag-to-throw)
    - Rotação 3D axial com GSAP 3 easing suave
-   - Atualização sincronizada dos painéis externos (esquerdo e direito) com GSAP
    - Pausa inteligente do loop de física fora da viewport (IntersectionObserver)
    ========================================================================== */
 
@@ -16,38 +15,14 @@ const FOUNDERS_DATA = {
   front: {
     key: 'luiz',
     name: 'LUIZ GABRIEL',
-    kicker: '01 // FRONT-END & AUTOMAÇÕES',
-    summary:
-      'Interfaces de alta conversão, experiências 3D WebGL e automações sob medida.',
-    responsibilities: [
-      'Arquitetura Front-end & Design Systems',
-      'Landing Pages 3D · Three.js & GSAP',
-      'Automações Inteligentes & IA Aplicada',
-    ],
-    stackLine: 'Three.js · WebGL · GSAP 3 · Next.js · IA',
-    idCode: 'VL-ENG-01 · SAO-HQ',
-    whatsappHref:
-      'https://wa.me/5535997362208?text=Ol%C3%A1%20Luiz%20Gabriel%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20VL%20Tech',
-    whatsappLabel: 'Falar com Luiz',
+    role: 'Co-Founder',
     flipBtnLabel: 'GIRAR PARA VICTOR (VERSO)',
     targetAngle: 0,
   },
   back: {
     key: 'victor',
     name: 'VICTOR WHOHLERS',
-    kicker: '02 // BACK-END & CLOUD',
-    summary:
-      'Arquitetura cloud resiliente, APIs distribuídas e sistemas de missão crítica.',
-    responsibilities: [
-      'Back-end & APIs de Alta Escala',
-      'Cloud Resiliente · AWS, GCP & Docker',
-      'Segurança, Dados & Uptime 99.98%',
-    ],
-    stackLine: 'AWS · GCP · Docker · Node.js · PostgreSQL',
-    idCode: 'VL-ENG-02 · SAO-HQ',
-    whatsappHref:
-      'https://wa.me/5511999999999?text=Ol%C3%A1%20Victor%20Whohlers%2C%20gostaria%20de%20conversar%20sobre%20arquitetura%20cloud%20com%20a%20VL%20Tech',
-    whatsappLabel: 'Falar com Victor',
+    role: 'Co-Founder',
     flipBtnLabel: 'GIRAR PARA LUIZ (FRENTE)',
     targetAngle: 180,
   },
@@ -80,22 +55,9 @@ export function initBadge3D() {
   const navLuiz = section.querySelector('#badgeNavLuiz');
   const navVictor = section.querySelector('#badgeNavVictor');
 
-  // Blocos flutuantes externos (esquerdo e direito, sem cards)
-  const sideLeft = section.querySelector('#badgeSideLeft');
-  const sideRight = section.querySelector('#badgeSideRight');
-  const infoKicker = section.querySelector('#badgeInfoKicker');
-  const infoSummary = section.querySelector('#badgeInfoSummary');
-  const respList = section.querySelector('#badgeRespList');
-  const stackLine = section.querySelector('#badgeStackLine');
-  const metaId = section.querySelector('#badgeMetaId');
-  const sideCta = section.querySelector('#badgeSideCta');
-  const sideCtaLabel = section.querySelector('#badgeSideCtaLabel');
-
   if (!card || !rig) return null;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const sidePanels = [sideLeft, sideRight].filter(Boolean);
-  let sidePanelTween = null;
 
   // Estado da física do Pêndulo (Swing ao redor do topo)
   let swingAngleZ = 0;
@@ -121,58 +83,7 @@ export function initBadge3D() {
   let lastClientY = 0;
   let throwVelocityX = 0;
 
-  // Renderiza conteúdo nos blocos flutuantes laterais
-  function renderSidePanels(data) {
-    if (infoKicker) infoKicker.textContent = data.kicker;
-    if (infoSummary) infoSummary.textContent = data.summary;
-
-    if (respList) {
-      respList.innerHTML = '';
-      data.responsibilities.forEach((item) => {
-        const li = document.createElement('li');
-        li.className = 'badge-float-item';
-        li.textContent = item;
-        respList.appendChild(li);
-      });
-    }
-
-    if (stackLine) stackLine.textContent = data.stackLine;
-    if (metaId) metaId.textContent = data.idCode;
-    if (sideCta) sideCta.href = data.whatsappHref;
-    if (sideCtaLabel) sideCtaLabel.textContent = data.whatsappLabel;
-  }
-
-  function animateSidePanels(data) {
-    if (!sidePanels.length || prefersReduced) {
-      renderSidePanels(data);
-      return;
-    }
-
-    if (sidePanelTween) {
-      sidePanelTween.kill();
-      sidePanelTween = null;
-    }
-
-    // Transição sequencial (zero overlap): sai suavemente -> atualiza conteúdo -> entra
-    sidePanelTween = gsap.timeline();
-    sidePanelTween
-      .to(sidePanels, {
-        opacity: 0,
-        y: 10,
-        duration: 0.18,
-        ease: 'power2.in',
-        onComplete: () => renderSidePanels(data),
-      })
-      .to(sidePanels, {
-        opacity: 1,
-        y: 0,
-        duration: 0.32,
-        ease: 'power3.out',
-        clearProps: 'transform',
-      });
-  }
-
-  // 1. Atualização dos indicadores e painéis externos (Luiz / Victor)
+  // 1. Atualização dos indicadores (Luiz / Victor)
   function updateFaceState(face) {
     if (currentFace === face) return;
     currentFace = face;
@@ -197,8 +108,6 @@ export function initBadge3D() {
     if (flipBtnLabel) {
       flipBtnLabel.textContent = data.flipBtnLabel;
     }
-
-    animateSidePanels(data);
   }
 
   // 2. Aplicação das matrizes de transformação 3D (ZERO repaint / ZERO textContent redundante!)
@@ -275,6 +184,21 @@ export function initBadge3D() {
       }
 
       cardWobbleZ += (swingAngleZ * 0.38 - cardWobbleZ) * 0.14 * dt;
+
+      if (
+        prefersReduced &&
+        !flipTween &&
+        Math.abs(swingAngleZ) < 0.05 &&
+        Math.abs(swingVelocityZ) < 0.02 &&
+        Math.abs(cardWobbleZ) < 0.05
+      ) {
+        swingAngleZ = 0;
+        swingVelocityZ = 0;
+        cardWobbleZ = 0;
+        applyTransforms();
+        rafId = null;
+        return;
+      }
     } else {
       cardWobbleZ += (swingAngleZ * 0.45 - cardWobbleZ) * 0.22 * dt;
     }
@@ -312,11 +236,11 @@ export function initBadge3D() {
 
   // 4. Interação Física de Arrasto & Arremesso (Drag-to-Throw)
   function onPointerDown(e) {
-    if (e.target.closest('a, button')) return;
+    if (e.target instanceof Element && e.target.closest('a, button')) return;
 
     isDragging = true;
-    const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-    const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+    const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
+    const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
 
     dragStartX = clientX;
     dragStartY = clientY;
@@ -334,8 +258,8 @@ export function initBadge3D() {
 
   function onPointerMove(e) {
     if (!isDragging) return;
-    const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-    const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+    const clientX = e.clientX ?? (e.touches && e.touches[0]?.clientX) ?? 0;
+    const clientY = e.clientY ?? (e.touches && e.touches[0]?.clientY) ?? 0;
 
     const deltaX = clientX - dragStartX;
     const deltaY = clientY - dragStartY;
@@ -472,7 +396,7 @@ export function initBadge3D() {
   });
 
   card.addEventListener('click', (e) => {
-    if (e.target.closest('a, button')) return;
+    if (e.target instanceof Element && e.target.closest('a, button')) return;
     if (Math.abs(lastClientX - dragStartX) < 8 && Math.abs(lastClientY - dragStartY) < 8) {
       toggleFlip();
     }
@@ -486,7 +410,6 @@ export function initBadge3D() {
   });
 
   // Inicialização no ângulo 0° (Luiz)
-  renderSidePanels(FOUNDERS_DATA.front);
   applyTransforms();
 
   return {
@@ -494,7 +417,7 @@ export function initBadge3D() {
       if (rafId) cancelAnimationFrame(rafId);
       if (observer) observer.disconnect();
       if (flipTween) flipTween.kill();
-      if (sidePanelTween) sidePanelTween.kill();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       card.removeEventListener('pointerdown', onPointerDown);
     },
     flip: toggleFlip,

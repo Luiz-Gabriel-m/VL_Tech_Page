@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VL Tech — Engenharia de Software, Soluções & Alta Performance</title>
   <meta name="description"
-    content="VL Tech: engenharia digital de alto impacto, arquitetura de software escalável, inovação tecnológica e soluções de alta precisão lideradas por Luiz Moraes e Vitor.">
+    content="VL Tech: engenharia digital de alto impacto, arquitetura de software escalável, inovação tecnológica e soluções de alta precisão lideradas pelos Co-Founders Luiz Gabriel e Victor Whohlers.">
   <meta name="theme-color" content="#0A0A0C">
 
   <!-- Favicon com a logo da VL Tech -->
@@ -30,14 +30,18 @@
   <link rel="stylesheet" href="css/sections/automacao-portal.css?v=9.1">
   <link rel="stylesheet" href="css/sections/why-choose-wall.css?v=8.3">
   <link rel="stylesheet" href="css/sections/partners-wheel.css?v=8.3">
-  <link rel="stylesheet" href="css/sections/founders-badge.css?v=7.5">
+  <link rel="stylesheet" href="css/sections/founders-badge.css?v=7.6">
   <link rel="stylesheet" href="css/sections/footer-pong.css?v=6.4">
 
-  <!-- Three.js WebGL Engine (Carregado antecipadamente para o Hero 3D) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <!-- Three.js WebGL Engine (Carregado antecipadamente para o Hero 3D com SRI) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+    integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
 
-  <!-- Sinaliza JS ativo cedo para evitar flash do conteúdo que será animado -->
-  <script>document.documentElement.classList.add('js');</script>
+  <!-- Sinaliza JS ativo cedo para evitar flash do conteúdo (arquivo externo compatível com CSP estrito) -->
+  <script src="js/boot-flag.js?v=1.0"></script>
 </head>
 
 <body class="is-loading">
@@ -446,7 +450,7 @@
                           <div class="resp-pane-loader">
                             <img src="assets/images/portfolio/logos/ribeiro-logo.png" alt="" class="pane-loader-logo">
                           </div>
-                          <iframe class="resp-hero-iframe" data-src="https://ribeiro-team.vercel.app/" title="Hero Ribeiro Team" scrolling="no" tabindex="-1"></iframe>
+                          <iframe class="resp-hero-iframe" data-src="https://ribeiro-team.vercel.app/" title="Hero Ribeiro Team" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer" tabindex="-1"></iframe>
                         </div>
 
                         <div class="resp-tab-pane resp-tab-pane--soon" data-index="1">
@@ -1123,35 +1127,21 @@
               <span class="nav-btn__initial">L</span>
               <span class="nav-btn__info">
                 <span class="nav-btn__name">Luiz Gabriel</span>
-                <span class="nav-btn__role">Front-end &amp; WebGL</span>
+                <span class="nav-btn__role">Co-Founder</span>
               </span>
             </button>
             <button type="button" class="badge-nav-btn" id="badgeNavVictor" role="tab" aria-selected="false" aria-controls="badge3dStage">
               <span class="nav-btn__initial">V</span>
               <span class="nav-btn__info">
                 <span class="nav-btn__name">Victor Whohlers</span>
-                <span class="nav-btn__role">Back-end &amp; Cloud</span>
+                <span class="nav-btn__role">Co-Founder</span>
               </span>
             </button>
           </div>
         </header>
 
-        <!-- STAGE 3 COLUNAS: INFORMAÇÕES FLUTUANTES TRANSPARENTES (FORA) + CRACHÁ 3D (CENTRO) -->
+        <!-- STAGE CENTRALIZADO: CRACHÁ 3D PENDULAR (SOMENTE FOTO, NOME E CARGO) -->
         <div class="badge-stage-layout">
-          <!-- COLUNA ESQUERDA: O QUE FAZ (FLUTUANTE / SEM CARD) -->
-          <aside class="badge-side-float badge-side-float--left" id="badgeSideLeft" aria-live="polite">
-            <span class="badge-float-kicker" id="badgeInfoKicker">01 // FRONT-END &amp; AUTOMAÇÕES</span>
-            <p class="badge-float-statement" id="badgeInfoSummary">
-              Interfaces de alta conversão, experiências 3D WebGL e automações sob medida.
-            </p>
-            <ul class="badge-float-list" id="badgeRespList">
-              <li class="badge-float-item">Arquitetura Front-end &amp; Design Systems</li>
-              <li class="badge-float-item">Landing Pages 3D · Three.js &amp; GSAP</li>
-              <li class="badge-float-item">Automações Inteligentes &amp; IA Aplicada</li>
-            </ul>
-          </aside>
-
-          <!-- COLUNA CENTRAL: CRACHÁ 3D PENDULAR (SOMENTE ACESSO, FOTO GRANDE, NOME E FUNÇÃO) -->
           <div class="badge-pendulum-stage" id="badge3dStage">
             <div class="badge-pendulum-rig" id="badgePendulumRig">
               <!-- Ceiling Mount / Anchor Assembly -->
@@ -1164,7 +1154,7 @@
               <div class="badge-lanyard-assembly" id="badgeLanyardAssembly" aria-hidden="true">
                 <div class="lanyard-strap" id="badgeLanyardStrap">
                   <div class="lanyard-strap__text">
-                    <span>VL TECH // EXECUTIVE ID // CORE ARCHITECT // VL TECH // EXECUTIVE ID //</span>
+                    <span>VL TECH // CO-FOUNDER // VL TECH // CO-FOUNDER //</span>
                   </div>
                 </div>
                 <div class="lanyard-metal-clip">
@@ -1183,12 +1173,8 @@
                   <div class="badge-face badge-face--front" id="badgeFaceFront">
                     <div class="badge-slot-punch" aria-hidden="true"></div>
 
-                    <div class="badge-access-bar">
-                      <span class="badge-access-pill">ACESSO · LEVEL 05 ROOT</span>
-                    </div>
-
                     <div class="badge-photo-wrapper">
-                      <img src="assets/images/luiz.jpg" alt="Retrato profissional de Luiz Gabriel - Co-founder VL Tech" class="badge-photo" width="440" height="540" loading="eager">
+                      <img src="assets/images/luiz.jpg" alt="Retrato profissional de Luiz Gabriel - Co-Founder VL Tech" class="badge-photo" width="440" height="540" loading="eager">
                       <div class="badge-photo-overlay" aria-hidden="true"></div>
                       <div class="badge-corner-target top-left" aria-hidden="true"></div>
                       <div class="badge-corner-target bottom-right" aria-hidden="true"></div>
@@ -1196,7 +1182,7 @@
 
                     <div class="badge-identity">
                       <h3 class="badge-name">LUIZ GABRIEL</h3>
-                      <p class="badge-role">Co-Founder &amp; Front-end Architect</p>
+                      <p class="badge-role">Co-Founder</p>
                     </div>
                   </div>
 
@@ -1204,12 +1190,8 @@
                   <div class="badge-face badge-face--back" id="badgeFaceBack">
                     <div class="badge-slot-punch" aria-hidden="true"></div>
 
-                    <div class="badge-access-bar">
-                      <span class="badge-access-pill">ACESSO · SYS ROOT</span>
-                    </div>
-
                     <div class="badge-photo-wrapper">
-                      <img src="assets/images/victor.jpg" alt="Retrato profissional de Victor Whohlers - Co-founder VL Tech" class="badge-photo" width="440" height="540" loading="eager">
+                      <img src="assets/images/victor.jpg" alt="Retrato profissional de Victor Whohlers - Co-Founder VL Tech" class="badge-photo" width="440" height="540" loading="eager">
                       <div class="badge-photo-overlay" aria-hidden="true"></div>
                       <div class="badge-corner-target top-left" aria-hidden="true"></div>
                       <div class="badge-corner-target bottom-right" aria-hidden="true"></div>
@@ -1217,7 +1199,7 @@
 
                     <div class="badge-identity">
                       <h3 class="badge-name">VICTOR WHOHLERS</h3>
-                      <p class="badge-role">Co-Founder &amp; Cloud Architect</p>
+                      <p class="badge-role">Co-Founder</p>
                     </div>
                   </div>
                 </div>
@@ -1240,25 +1222,6 @@
               </div>
             </div>
           </div>
-
-          <!-- COLUNA DIREITA: STACK & CONTATO DIRETO (FLUTUANTE / SEM CARD) -->
-          <aside class="badge-side-float badge-side-float--right" id="badgeSideRight" aria-live="polite">
-            <span class="badge-float-kicker">DOMÍNIO TÉCNICO</span>
-            <p class="badge-float-stack" id="badgeStackLine">
-              Three.js · WebGL · GSAP 3 · Next.js · IA
-            </p>
-
-            <div class="badge-float-meta">
-              <span class="badge-float-meta-label">CREDENCIAL</span>
-              <span class="badge-float-meta-value" id="badgeMetaId">VL-ENG-01 · SAO-HQ</span>
-            </div>
-
-            <a href="https://wa.me/5535997362208?text=Ol%C3%A1%20Luiz%20Gabriel%2C%20gostaria%20de%20conversar%20sobre%20um%20projeto%20com%20a%20VL%20Tech"
-               target="_blank" rel="noopener noreferrer" class="badge-float-link" id="badgeSideCta">
-              <span id="badgeSideCtaLabel">Falar com Luiz</span>
-              <span class="float-link-arrow" aria-hidden="true">↗</span>
-            </a>
-          </aside>
         </div>
 
       </div>
@@ -1300,7 +1263,7 @@
             <div class="faq-panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
               <div class="faq-panel__content">
                 <p>
-                  Atuamos tanto por <strong>escopo fechado</strong> (desenvolvimento integral de landing pages, plataformas 3D e sistemas web sob medida) quanto por <strong>alocação de squad dedicado</strong> liderado diretamente pelos fundadores Luiz Gabriel (Front-end &amp; Design System) e Victor Whohlers (Back-end &amp; Arquitetura Cloud). Garantimos entregas contínuas em sprints ágeis, com deploys transparentes e alinhamento estratégico semanal.
+                  Atuamos tanto por <strong>escopo fechado</strong> (desenvolvimento integral de landing pages, plataformas 3D e sistemas web sob medida) quanto por <strong>alocação de squad dedicado</strong> liderado diretamente pelos Co-Founders Luiz Gabriel e Victor Whohlers. Garantimos entregas contínuas em sprints ágeis, com deploys transparentes e alinhamento estratégico semanal.
                 </p>
               </div>
             </div>
@@ -1457,7 +1420,7 @@
 
           <div class="footer-cta-box">
             <span class="footer-cta-label">Envie seu e-mail para receber uma proposta técnica:</span>
-            <form class="footer-pill-form" id="newsletter-form" action="#" method="post">
+            <form class="footer-pill-form" id="newsletter-form" novalidate>
               <label for="newsletter-email" class="visually-hidden">Seu e-mail corporativo</label>
               <input class="footer-pill-input" id="newsletter-email" type="email" name="email"
                 placeholder="seu-email@empresa.com" required>
@@ -1505,12 +1468,20 @@
     <div class="custom-cursor__dot"></div>
   </div>
 
-  <!-- GSAP + ScrollTrigger (globais: window.gsap / window.ScrollTrigger) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- GSAP + ScrollTrigger (globais: window.gsap / window.ScrollTrigger com SRI) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+    integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"
+    integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
 
   <!-- Aplicação (módulos ES) -->
-  <script type="module" src="js/main.js?v=9.1"></script>
+  <script type="module" src="js/main.js?v=9.3"></script>
 </body>
 
 </html>

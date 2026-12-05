@@ -6,10 +6,16 @@
    ========================================================================== */
 
 import { playClick } from './sound.js';
-import { initFooterPong } from './footer-pong.js?v=7.5';
+import { initFooterPong } from './footer-pong.js?v=7.6';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const WA_OFFICIAL = '5535997362208';
 
 export function initFooter() {
   const pong = initFooterPong();
+  let clockInterval = null;
+  let cancelScrollTween = null;
+
   // 1. Relógio em tempo real da estação (São Paulo - BR / UTC-3)
   const clockElement = document.getElementById('footerClock');
   if (clockElement) {
@@ -31,7 +37,7 @@ export function initFooter() {
     };
 
     updateClock();
-    setInterval(updateClock, 1000);
+    clockInterval = setInterval(updateClock, 1000);
   }
 
   // 2. Botão de cópia rápida de e-mail com feedback
@@ -47,9 +53,11 @@ export function initFooter() {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(email);
         } else {
-          // Fallback para navegadores legados
           const tempInput = document.createElement('input');
           tempInput.value = email;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
           document.body.appendChild(tempInput);
           tempInput.select();
           document.execCommand('copy');
@@ -68,7 +76,7 @@ export function initFooter() {
         console.warn('[footer] Erro ao copiar e-mail:', err);
       }
 
-      playClick();
+      try { playClick(); } catch (_) {}
     });
   }
 
@@ -77,7 +85,7 @@ export function initFooter() {
   if (backToTopBtn) {
     let scrollTween = null;
 
-    const cancelScrollTween = () => {
+    cancelScrollTween = () => {
       if (scrollTween) {
         scrollTween.kill();
         scrollTween = null;
@@ -117,8 +125,9 @@ export function initFooter() {
     });
   }
 
-  // 4. Formulário de Parceria / Proposta no Rodapé
+  // 4. Formulário de Proposta Técnica no Rodapé (validação real + envio via WhatsApp Oficial)
   const footerForm = document.getElementById('newsletter-form');
+  let resetBtnTimer = null;
   if (footerForm) {
     footerForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -127,23 +136,50 @@ export function initFooter() {
       if (!input || !submitBtn) return;
 
       const userEmail = input.value.trim();
-      if (!userEmail) return;
+      if (!EMAIL_REGEX.test(userEmail)) {
+        input.setCustomValidity('Informe um e-mail corporativo válido.');
+        input.reportValidity();
+        input.focus();
+        return;
+      }
+      input.setCustomValidity('');
 
-      submitBtn.textContent = 'Enviando...';
+      const defaultLabel = submitBtn.dataset.defaultLabel || submitBtn.textContent || 'Enviar';
+      submitBtn.dataset.defaultLabel = defaultLabel;
+      submitBtn.textContent = 'Abrindo contato...';
       submitBtn.disabled = true;
 
-      setTimeout(() => {
-        submitBtn.textContent = 'Proposta Enviada! ✓';
-        submitBtn.classList.add('btn--success');
-        input.value = '';
-        input.placeholder = 'Entraremos em contato em breve!';
-        playClick();
-      }, 800);
+      const message = `Olá, gostaria de receber uma proposta técnica da VL Tech. Meu e-mail corporativo: ${userEmail}`;
+      const waUrl = `https://wa.me/${WA_OFFICIAL}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      try { playClick(); } catch (_) {}
+
+      submitBtn.textContent = 'Solicitação Pronta ✓';
+      submitBtn.classList.add('btn--success');
+      input.value = '';
+      input.placeholder = 'Continue no WhatsApp oficial!';
+
+      clearTimeout(resetBtnTimer);
+      resetBtnTimer = setTimeout(() => {
+        submitBtn.textContent = defaultLabel;
+        submitBtn.classList.remove('btn--success');
+        submitBtn.disabled = false;
+      }, 3500);
     });
   }
 
   return {
-    updateClock: () => {},
     pong,
+    destroy() {
+      clearInterval(clockInterval);
+      clearTimeout(resetBtnTimer);
+      if (cancelScrollTween) {
+        cancelScrollTween();
+        window.removeEventListener('wheel', cancelScrollTween);
+        window.removeEventListener('touchstart', cancelScrollTween);
+      }
+      pong?.destroy?.();
+    },
   };
 }

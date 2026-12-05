@@ -46,19 +46,19 @@ const VL_WHY_PILLARS = [
   },
   {
     index: '05',
-    title: 'Direto com Luiz Gabriel',
-    role: 'FRONT-END & 3D',
-    desc: 'Você conversa direto com o co-fundador que cria a interface, o 3D e cada detalhe de conversão.',
+    title: 'Luiz Gabriel',
+    role: 'CO-FOUNDER',
+    desc: '',
     src: 'assets/images/luiz.jpg',
-    alt: 'Luiz Gabriel — Co-Founder Front-end & WebGL da VL Tech',
+    alt: 'Luiz Gabriel — Co-Founder VL Tech',
   },
   {
     index: '06',
-    title: 'Direto com Victor Whohlers',
-    role: 'CLOUD & BACK-END',
-    desc: 'APIs rápidas, banco de dados escalável e arquitetura segura projetados direto pelo sócio técnico.',
+    title: 'Victor Whohlers',
+    role: 'CO-FOUNDER',
+    desc: '',
     src: 'assets/images/victor.jpg',
-    alt: 'Victor Whohlers — Co-Founder Back-end & Cloud da VL Tech',
+    alt: 'Victor Whohlers — Co-Founder VL Tech',
   },
   {
     index: '07',
@@ -92,30 +92,57 @@ function createRowElement(pillar, idx) {
   article.className = `spw-item${isRightSide ? ' spw-item--flip' : ''}`;
   article.style.transformOrigin = isRightSide ? 'right center' : 'left center';
 
-  article.innerHTML = `
-    <div class="spw-media">
-      <img
-        src="${pillar.src}"
-        alt="${pillar.alt}"
-        class="spw-img"
-        width="600"
-        height="600"
-        loading="lazy"
-        decoding="async"
-        draggable="false"
-      >
-      <div class="spw-media__scrim" aria-hidden="true"></div>
-      <span class="spw-media__index">${pillar.index}</span>
-    </div>
-    <div class="spw-aside">
-      <span class="spw-aside__eyebrow">
-        <span class="spw-aside__rule" aria-hidden="true"></span>
-        <span>${pillar.index} · ${pillar.role}</span>
-      </span>
-      <h3 class="spw-card-title">${pillar.title}</h3>
-      <p class="spw-card-desc">${pillar.desc}</p>
-    </div>
-  `;
+  const media = document.createElement('div');
+  media.className = 'spw-media';
+
+  const img = document.createElement('img');
+  img.src = pillar.src;
+  img.alt = pillar.alt;
+  img.className = 'spw-img';
+  img.width = 600;
+  img.height = 600;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.draggable = false;
+
+  const scrim = document.createElement('div');
+  scrim.className = 'spw-media__scrim';
+  scrim.setAttribute('aria-hidden', 'true');
+
+  const idxSpan = document.createElement('span');
+  idxSpan.className = 'spw-media__index';
+  idxSpan.textContent = pillar.index;
+
+  media.append(img, scrim, idxSpan);
+
+  const aside = document.createElement('div');
+  aside.className = 'spw-aside';
+
+  const eyebrow = document.createElement('span');
+  eyebrow.className = 'spw-aside__eyebrow';
+
+  const rule = document.createElement('span');
+  rule.className = 'spw-aside__rule';
+  rule.setAttribute('aria-hidden', 'true');
+
+  const roleText = document.createElement('span');
+  roleText.textContent = `${pillar.index} · ${pillar.role}`;
+  eyebrow.append(rule, roleText);
+
+  const titleEl = document.createElement('h3');
+  titleEl.className = 'spw-card-title';
+  titleEl.textContent = pillar.title;
+
+  aside.append(eyebrow, titleEl);
+
+  if (pillar.desc) {
+    const descEl = document.createElement('p');
+    descEl.className = 'spw-card-desc';
+    descEl.textContent = pillar.desc;
+    aside.appendChild(descEl);
+  }
+
+  article.append(media, aside);
 
   cell.appendChild(article);
   row.appendChild(cell);
@@ -135,15 +162,14 @@ export function initWhyChooseWall() {
     VL_WHY_PILLARS.forEach((pillar, idx) => {
       fragment.appendChild(createRowElement(pillar, idx));
     });
-    gridEl.innerHTML = '';
-    gridEl.appendChild(fragment);
+    gridEl.replaceChildren(fragment);
   };
 
   renderRows();
 
   let lastHovered = null;
   const onPointerOver = (e) => {
-    const card = e.target.closest('.spw-item');
+    const card = e.target instanceof Element ? e.target.closest('.spw-item') : null;
     if (card && card !== lastHovered) {
       lastHovered = card;
       try { playHover(); } catch (_) {}

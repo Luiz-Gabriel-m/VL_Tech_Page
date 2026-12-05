@@ -41,11 +41,24 @@ export function initLoader() {
     document.body.classList.remove('is-loading');
   };
 
-  const finish = () => {
+  let dispatched = false;
+  let finished = false;
+  let failsafeTimer = null;
+
+  const emitReadyOnce = () => {
+    if (dispatched) return;
+    dispatched = true;
     releaseScroll();
     window.__loaderComplete = true;
     document.dispatchEvent(new CustomEvent(LOADER_COMPLETE_EVENT));
     window.dispatchEvent(new CustomEvent(LOADER_COMPLETE_EVENT));
+  };
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(failsafeTimer);
+    emitReadyOnce();
     if (preloader) {
       preloader.style.display = 'none';
       preloader.setAttribute('aria-hidden', 'true');
@@ -54,6 +67,9 @@ export function initLoader() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }
   };
+
+  // Failsafe: garante que o preloader nunca trave o usuário em is-loading
+  failsafeTimer = setTimeout(finish, 4500);
 
   // Se reduz movimento ou GSAP ausente
   if (!isReady || prefersReducedMotion()) {
@@ -99,8 +115,8 @@ export function initLoader() {
       ease: 'power2.inOut',
       onUpdate: () => {
         const rounded = Math.round(loaderState.progress);
-        if (counter) counter.textContent = rounded;
-        preloader.setAttribute('aria-valuenow', rounded);
+        if (counter) counter.textContent = String(rounded);
+        preloader.setAttribute('aria-valuenow', String(rounded));
       },
     },
     '-=0.2'
@@ -116,12 +132,7 @@ export function initLoader() {
       autoAlpha: 0,
       duration: 0.75,
       ease: 'power2.inOut',
-      onStart: () => {
-        releaseScroll();
-        window.__loaderComplete = true;
-        document.dispatchEvent(new CustomEvent(LOADER_COMPLETE_EVENT));
-        window.dispatchEvent(new CustomEvent(LOADER_COMPLETE_EVENT));
-      },
+      onStart: emitReadyOnce,
       onComplete: finish,
     },
     '+=0.05'

@@ -415,14 +415,18 @@ export function initResponsiveShowcase() {
     if (laptopUrl) laptopUrl.textContent = project.url;
     if (activeNameEl) activeNameEl.textContent = project.name;
     if (activeMetaEl) {
-      activeMetaEl.innerHTML = project.comingSoon
-        ? `${project.category} · <span class="text-red">PRÓXIMO PROJETO VL TECH</span>`
-        : `${project.category} · <span class="text-red">OTIMIZADO MONITOR &amp; MOBILE</span>`;
+      const redSpan = document.createElement('span');
+      redSpan.className = 'text-red';
+      redSpan.textContent = project.comingSoon
+        ? 'PRÓXIMO PROJETO VL TECH'
+        : 'OTIMIZADO MONITOR & MOBILE';
+      activeMetaEl.replaceChildren(document.createTextNode(`${project.category} · `), redSpan);
     }
     if (optTagEl) {
-      optTagEl.innerHTML = project.comingSoon
-        ? '<strong>EM BREVE</strong> · VAGA ABERTA'
-        : '<strong>HERO AO VIVO</strong> · OTIMIZADO MONITOR';
+      const strong = document.createElement('strong');
+      strong.textContent = project.comingSoon ? 'EM BREVE' : 'HERO AO VIVO';
+      const suffix = project.comingSoon ? ' · VAGA ABERTA' : ' · OTIMIZADO MONITOR';
+      optTagEl.replaceChildren(strong, document.createTextNode(suffix));
     }
     if (visitLink) {
       visitLink.href = project.comingSoon ? project.ctaUrl : project.url;
@@ -506,7 +510,7 @@ export function initResponsiveShowcase() {
 
   if (carouselTrack) {
     carouselTrack.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, a')) return;
+      if (e.target instanceof Element && e.target.closest('button, a')) return;
       isDragging = true;
       dragStartX = e.clientX;
       dragDeltaX = 0;
@@ -618,6 +622,7 @@ export function initResponsiveShowcase() {
       prev: () => prevSlide(true),
       destroy: () => {
         stopAutoPlay();
+        clearTimeout(scaleResizeTimer);
         viewObserver?.disconnect();
         resizeObserver?.disconnect();
         window.removeEventListener('resize', debouncedScale);

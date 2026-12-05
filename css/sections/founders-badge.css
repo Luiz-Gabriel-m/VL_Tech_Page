@@ -192,14 +192,13 @@
 }
 
 /* ==========================================================================
-   GRID 3 COLUNAS: [TEXTO FLUTUANTE ESQ]  [CRACHÁ 3D CENTRO]  [TEXTO FLUTUANTE DIR]
+   STAGE CENTRALIZADO: CRACHÁ 3D PENDULAR (SOMENTE FOTO, NOME E CARGO)
    ========================================================================== */
 .badge-stage-layout {
   width: 100%;
-  display: grid;
-  grid-template-columns: minmax(250px, 1fr) minmax(344px, 390px) minmax(250px, 1fr);
+  display: flex;
+  justify-content: center;
   align-items: center;
-  gap: clamp(2rem, 4.5vw, 4.5rem);
 }
 
 /* ==========================================================================
@@ -754,47 +753,12 @@
    RESPONSIVIDADE (TABLET & MOBILE)
    ========================================================================== */
 @media (max-width: 1120px) {
-  .badge-stage-layout {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2.25rem;
-    align-items: start;
-  }
-
   .badge-pendulum-stage {
-    grid-column: 1 / -1;
-    order: -1;
     min-height: 690px;
-  }
-
-  .badge-side-float--left,
-  .badge-side-float--right {
-    align-items: flex-start;
-    text-align: left;
-    border-right: none;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
-    padding-right: 0;
-    padding-left: 1.15rem;
   }
 }
 
 @media (max-width: 768px) {
-  .badge-stage-layout {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-
-  .badge-side-float--left,
-  .badge-side-float--right {
-    align-items: center;
-    text-align: center;
-    border-left: none;
-    padding-left: 0;
-  }
-
-  .badge-float-meta {
-    align-items: center;
-  }
-
   .badge-switcher-nav {
     width: 100%;
     justify-content: center;

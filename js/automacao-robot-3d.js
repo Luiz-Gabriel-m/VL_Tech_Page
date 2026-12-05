@@ -426,13 +426,19 @@ export function initAutomacaoRobot() {
 
   const maxDpr = isTouch ? 1.25 : 1.5;
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: true,
-    alpha: true,
-    stencil: false,
-    powerPreference: 'high-performance',
-  });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      stencil: false,
+      powerPreference: 'high-performance',
+    });
+  } catch (err) {
+    console.warn('[automacao-robot-3d] WebGL indisponível neste dispositivo:', err);
+    return null;
+  }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.setSize(width, height, false);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1147,6 +1153,17 @@ export function initAutomacaoRobot() {
   }
   window.addEventListener('resize', onResize, { passive: true });
 
+  const onContextLost = (e) => {
+    e.preventDefault();
+    stopLoop();
+  };
+  const onContextRestored = () => {
+    renderOnce();
+    startLoop();
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost, false);
+  canvas.addEventListener('webglcontextrestored', onContextRestored, false);
+
   setMode('whatsapp', false);
   syncSize();
   renderOnce();
@@ -1166,6 +1183,8 @@ export function initAutomacaoRobot() {
       window.removeEventListener('pointermove', onWindowPointerMove);
       window.removeEventListener('vl:automacao-card-state', onCardState);
       document.removeEventListener('visibilitychange', onVisibilityChange);
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
       canvas.removeEventListener('pointerdown', onCanvasPointerDown);
       canvas.removeEventListener('pointermove', onCanvasPointerMove);
       canvas.removeEventListener('pointerup', onCanvasPointerUp);

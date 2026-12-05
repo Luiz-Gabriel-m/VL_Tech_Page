@@ -146,7 +146,7 @@ export function initAutomacaoPortal() {
     charOffset += ch.length;
   }
 
-  choices.innerHTML = '';
+  choices.replaceChildren();
   const buttons = chars.map(({ char, index }, i) => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -160,7 +160,12 @@ export function initAutomacaoPortal() {
   });
 
   if (picker) {
-    picker.innerHTML = '<option value="" disabled selected>Escolher letra</option>';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.disabled = true;
+    placeholder.selected = true;
+    placeholder.textContent = 'Escolher letra';
+    picker.replaceChildren(placeholder);
     chars.forEach(({ char, index }, i) => {
       const opt = document.createElement('option');
       opt.value = String(index);
@@ -500,7 +505,7 @@ export function initAutomacaoPortal() {
 
   const onChoose = (event) => {
     if (!choosing || state.p >= 0.08) return;
-    const btn = event.target.closest('[data-gp-letter]');
+    const btn = event.target instanceof Element ? event.target.closest('[data-gp-letter]') : null;
     if (!btn) return;
     const next = candidates.find((c) => c.index === Number(btn.dataset.gpLetter));
     if (!next || next === target) return;
@@ -514,6 +519,7 @@ export function initAutomacaoPortal() {
   const onKeydown = (event) => {
     if (
       !choosing ||
+      !candidates.length ||
       !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)
     ) {
       return;

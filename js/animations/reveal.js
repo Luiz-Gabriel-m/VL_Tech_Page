@@ -70,6 +70,7 @@ function revealGeneric() {
 }
 
 export function initReveal() {
+  if (!mm) return;
   // Só anima se o usuário não pediu movimento reduzido.
   // Caso a preferência mude, o matchMedia reverte tudo e o conteúdo fica visível.
   mm.add(MOTION_OK, () => {

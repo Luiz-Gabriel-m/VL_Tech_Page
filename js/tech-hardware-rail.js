@@ -263,15 +263,24 @@ export function initTechHardwareRail() {
       // Features
       const featList = modal.querySelector('#modalFeaturesList');
       if (featList) {
-        featList.innerHTML = item.features
-          .map((f) => `<li class="tech-modal__feat-item"><span class="feat-star text-red">✦</span><span>${f}</span></li>`)
-          .join('');
+        const nodes = item.features.map((f) => {
+          const li = document.createElement('li');
+          li.className = 'tech-modal__feat-item';
+          const star = document.createElement('span');
+          star.className = 'feat-star text-red';
+          star.textContent = '✦';
+          const textSpan = document.createElement('span');
+          textSpan.textContent = f;
+          li.append(star, textSpan);
+          return li;
+        });
+        featList.replaceChildren(...nodes);
       }
 
       // WhatsApp link dinâmico
       const ctaBtn = modal.querySelector('#modalCtaBtn');
       if (ctaBtn) {
-        ctaBtn.href = `https://wa.me/5511999999999?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20a%20infraestrutura%20${encodeURIComponent(
+        ctaBtn.href = `https://wa.me/5535997362208?text=Ol%C3%A1%2C%20gostaria%20de%20solicitar%20a%20infraestrutura%20${encodeURIComponent(
           item.name
         )}%20para%20o%20meu%20projeto%20com%20a%20VL%20Tech.`;
       }

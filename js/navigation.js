@@ -96,7 +96,7 @@ export function initNavigation() {
 
     setState(true);
     lockScroll();
-    playMenuOpen();
+    try { playMenuOpen(); } catch (_) {}
     overlay.style.visibility = 'visible';
 
     if (tl) {
@@ -117,7 +117,7 @@ export function initNavigation() {
       if (!isOpen) return resolve();
 
       setState(false);
-      playMenuClose();
+      try { playMenuClose(); } catch (_) {}
       document.removeEventListener('keydown', onKeydown);
 
       const finish = () => {
@@ -168,14 +168,17 @@ export function initNavigation() {
   /* Links internos: fecha o menu primeiro e só então rola até a seção */
   async function onLinkClick(event) {
     const hash = event.currentTarget.getAttribute('href');
-    const target = hash?.startsWith('#') ? document.querySelector(hash) : null;
+    const targetId = hash?.startsWith('#') ? hash.slice(1) : '';
+    const target = targetId ? document.getElementById(targetId) : null;
     if (!target) return;
 
     event.preventDefault();
     await close({ restoreFocus: false });
 
     target.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-    history.pushState(null, '', hash);
+    try {
+      history.pushState(null, '', hash);
+    } catch (_) {}
 
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });

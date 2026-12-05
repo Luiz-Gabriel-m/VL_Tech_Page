@@ -456,11 +456,26 @@ export function initFooterPong() {
     rafId = requestAnimationFrame(loop);
   }
 
+  const onVisibilityChange = () => {
+    if (document.hidden) {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else if (!prefersReduced && isVisible && !rafId) {
+      lastTime = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+  };
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   return {
     destroy() {
       if (rafId) cancelAnimationFrame(rafId);
+      clearTimeout(resizeTimer);
       if (observer) observer.disconnect();
       window.removeEventListener('resize', onResize);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
     },
   };
 }

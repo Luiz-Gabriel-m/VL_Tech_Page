@@ -21,7 +21,7 @@ function getContext() {
     }
   }
   if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    audioCtx.resume().catch(() => {});
   }
   return audioCtx;
 }
@@ -241,9 +241,13 @@ export function playSwoosh() {
  * Inicializa o módulo de efeitos sonoros e liga aos elementos da interface
  */
 export function initSound() {
-  // Carrega preferência persistida
-  const saved = localStorage.getItem('vltech_sound_fx');
-  isEnabled = saved !== 'false';
+  // Carrega preferência persistida (protegido contra SecurityError em modo restrito)
+  try {
+    const saved = localStorage.getItem('vltech_sound_fx');
+    isEnabled = saved !== 'false';
+  } catch (_) {
+    isEnabled = true;
+  }
 
   const toggleBtn = document.getElementById('fxToggleBtn');
   const statusText = document.getElementById('fxStatusText');
@@ -265,7 +269,9 @@ export function initSound() {
       e.preventDefault();
       getContext();
       isEnabled = !isEnabled;
-      localStorage.setItem('vltech_sound_fx', String(isEnabled));
+      try {
+        localStorage.setItem('vltech_sound_fx', String(isEnabled));
+      } catch (_) {}
       updateButtonUI();
       playToggle(isEnabled);
     });
@@ -282,7 +288,10 @@ export function initSound() {
 
   // Vincula hover suave em elementos clicáveis
   document.addEventListener('mouseover', (e) => {
-    const target = e.target.closest('a, button, .menu-toggle, .founder-toggle-btn, .portfolio-card-3d, .nav__quick-cta');
+    const target =
+      e.target instanceof Element
+        ? e.target.closest('a, button, .menu-toggle, .founder-toggle-btn, .portfolio-card-3d, .nav__quick-cta')
+        : null;
     if (target) {
       playHover();
     }
@@ -290,7 +299,10 @@ export function initSound() {
 
   // Vincula som de clique
   document.addEventListener('click', (e) => {
-    const target = e.target.closest('a, button, .founder-toggle-btn, .menu-toggle, .nav__quick-cta');
+    const target =
+      e.target instanceof Element
+        ? e.target.closest('a, button, .founder-toggle-btn, .menu-toggle, .nav__quick-cta')
+        : null;
     if (target && target.id !== 'fxToggleBtn') {
       playClick();
     }

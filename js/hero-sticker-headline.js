@@ -8,7 +8,7 @@
 
 import { gsap } from './core/gsap.js';
 import { playClick } from './sound.js';
-import { LOADER_COMPLETE_EVENT } from './loader.js?v=7.5';
+import { LOADER_COMPLETE_EVENT } from './loader.js?v=7.6';
 
 const svgUri = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
@@ -313,7 +313,7 @@ export function initHeroStickerHeadline() {
 
   // Monta a primeira palavra assim que o preloader termina (ou imediatamente se já terminou)
   const startHero = () => {
-    reel.innerHTML = '';
+    reel.replaceChildren();
     busy = true;
     mountWord(0, true);
     restartTimer();
@@ -323,7 +323,7 @@ export function initHeroStickerHeadline() {
     startHero();
   } else {
     // Render estático imediato e anima a entrada completa ao liberar o preloader
-    reel.innerHTML = '';
+    reel.replaceChildren();
     const initialEl = buildWordElement(WORDS[0], 0);
     bindWordEvents(initialEl);
     reel.appendChild(initialEl);
