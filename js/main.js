@@ -17,7 +17,7 @@ import { initCustomCursor } from './cursor.js?v=9.2';
 import { initNavigation } from './navigation.js?v=7.6';
 import { initFounderSwitch } from './founder-switch.js?v=1.3';
 import { initFAQ } from './faq.js';
-import { initFooter } from './footer.js?v=7.6';
+import { initFooter } from './footer.js?v=7.7';
 import { initReveal } from './animations/reveal.js?v=1.1';
 import { initScroll } from './scroll.js?v=6.1';
 import { initTiltHat } from './animations/tilt-hat.js';

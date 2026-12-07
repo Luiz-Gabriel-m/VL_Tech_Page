@@ -125,9 +125,13 @@ export function initFooter() {
     });
   }
 
-  // 4. Formulário de Proposta Técnica no Rodapé (validação real + envio via WhatsApp Oficial)
+  // 4. Formulário de Proposta Técnica no Rodapé (validação + rate-limit anti-spam + WhatsApp Oficial)
   const footerForm = document.getElementById('newsletter-form');
   let resetBtnTimer = null;
+  const submitTimestamps = [];
+  const SUBMIT_COOLDOWN_MS = 10_000;
+  const SUBMIT_MAX_PER_MIN = 3;
+
   if (footerForm) {
     footerForm.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -135,14 +139,26 @@ export function initFooter() {
       const submitBtn = document.getElementById('newsletter-submit');
       if (!input || !submitBtn) return;
 
+      const now = Date.now();
+      while (submitTimestamps.length && now - submitTimestamps[0] > 60_000) {
+        submitTimestamps.shift();
+      }
+      const lastSubmit = submitTimestamps[submitTimestamps.length - 1] || 0;
+      if (submitTimestamps.length >= SUBMIT_MAX_PER_MIN || now - lastSubmit < SUBMIT_COOLDOWN_MS) {
+        input.setCustomValidity('Aguarde alguns segundos antes de enviar outra solicitação.');
+        input.reportValidity();
+        return;
+      }
+
       const userEmail = input.value.trim();
-      if (!EMAIL_REGEX.test(userEmail)) {
+      if (!EMAIL_REGEX.test(userEmail) || userEmail.length > 254) {
         input.setCustomValidity('Informe um e-mail corporativo válido.');
         input.reportValidity();
         input.focus();
         return;
       }
       input.setCustomValidity('');
+      submitTimestamps.push(now);
 
       const defaultLabel = submitBtn.dataset.defaultLabel || submitBtn.textContent || 'Enviar';
       submitBtn.dataset.defaultLabel = defaultLabel;

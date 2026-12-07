@@ -1,0 +1,14 @@
+# Exclude internal engineering, dev tooling, and metadata files from Vercel static deployment
+.agents/
+.git/
+.gitignore
+.env*
+node_modules/
+scripts/
+padrao-criacao/
+components/
+AGENTS.md
+DOCUMENTACAO.md
+README.md
+package.json
+package-lock.json
