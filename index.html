@@ -23,7 +23,7 @@
   <!-- Estilos -->
   <link rel="stylesheet" href="css/variables.css?v=7.5">
   <link rel="stylesheet" href="css/layout.css?v=9.1">
-  <link rel="stylesheet" href="styles.css?v=7.7">
+  <link rel="stylesheet" href="styles.css?v=7.8">
   <link rel="stylesheet" href="css/sections/hero-sticker.css?v=7.2">
   <link rel="stylesheet" href="css/sections/responsive-showcase.css?v=8.9">
   <link rel="stylesheet" href="css/sections/diferenciais-tunnel.css?v=8.0">
@@ -1255,45 +1255,23 @@
         </div>
       </div>
 
-      <!-- ============================== 8.4. MINIMALIST 2-COLUMN FOOTER ============================== -->
-      <div class="footer-minimal-grid">
-        <!-- COLUNA 1: MARCA & STATUS LIVE -->
-        <div class="footer-clean-col footer-clean-col--brand">
-          <div class="footer-clean-brand">
-            <img src="assets/logo/vl-logo.jpg" alt="VL Tech Logotipo Oficial" class="footer-brand-logo" width="130" height="42">
-            <span class="footer-clean-tag">WEB STUDIO</span>
-          </div>
-          <p class="footer-clean-desc">
-            Sites sob medida de alta performance.
-          </p>
-          <div class="footer-live-status">
-            <span class="status-pulse-dot" aria-hidden="true"></span>
-            <span class="status-location">SÃO PAULO, BR</span>
-            <span class="status-divider" aria-hidden="true">/</span>
-            <time id="footerClock" class="status-clock" aria-label="Horário atual de São Paulo">--:--:--</time>
-          </div>
+      <!-- ============================== 8.4. MINIMALIST UTILITY BAR (SP CLOCK + VOLTAR AO TOPO) ============================== -->
+      <div class="footer-minimal-bar">
+        <div class="footer-live-status">
+          <span class="status-pulse-dot" aria-hidden="true"></span>
+          <span class="status-location">SÃO PAULO, BR</span>
+          <span class="status-divider" aria-hidden="true">/</span>
+          <time id="footerClock" class="status-clock" aria-label="Horário atual de São Paulo">--:--:--</time>
         </div>
 
-        <!-- COLUNA 2: CONTATO DIRETO -->
-        <div class="footer-clean-col footer-clean-col--contact">
-          <p class="footer-clean-heading">
-            <span class="heading-dot" aria-hidden="true"></span> CONTATO DIRETO
-          </p>
-          <a href="https://wa.me/5535997362208?text=Ol%C3%A1%2C%20gostaria%20de%20criar%20um%20site%20com%20a%20VL%20Tech"
-            target="_blank" rel="noopener noreferrer" class="btn btn--neon footer-direct-cta">
-            <span>Falar no WhatsApp</span>
-            <span class="link-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ============================== 8.5. INTERACTIVE PIXEL-PONG "VL TECH" WORDMARK & VOLTAR AO TOPO ============================== -->
-      <div class="footer-monument-wrap">
         <button type="button" class="btn-back-to-top" id="backToTopBtn" aria-label="Voltar suavemente ao topo da página">
           <span class="top-icon" aria-hidden="true">↑</span>
           <span class="top-text">VOLTAR AO TOPO</span>
         </button>
+      </div>
 
+      <!-- ============================== 8.5. INTERACTIVE PIXEL-PONG "VL TECH" WORDMARK ============================== -->
+      <div class="footer-monument-wrap">
         <div class="footer-pong-stage">
           <canvas id="footerPongCanvas" class="footer-pong-canvas"
             aria-label="VL Tech Criação de Sites — Animação interativa Pong em pixel art"></canvas>

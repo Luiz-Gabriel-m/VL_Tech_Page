@@ -924,7 +924,7 @@ html {
 .footer-monument-wrap {
   position: relative !important;
   width: 100% !important;
-  margin-top: 2rem !important;
+  margin-top: 0.5rem !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -1963,18 +1963,26 @@ html {
 }
 
 /* ==========================================================================
-   8.4. MINIMALIST 2-COLUMN FOOTER REDESIGN
-   Design: Arquitetura Minimalista, Sem Poluição Visual, Marca + Contato Direto
+   8.4. MINIMALIST UTILITY BAR (SÃO PAULO CLOCK + VOLTAR AO TOPO)
    ========================================================================== */
-.footer-minimal-grid {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: clamp(2rem, 5vw, 4rem);
-  padding-top: clamp(3rem, 5.5vw, 5rem);
-  padding-bottom: clamp(3rem, 5.5vw, 5rem);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+.footer-minimal-bar {
+  display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  padding-top: clamp(2.25rem, 4vw, 3.25rem);
+  padding-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-minimal-bar .btn-back-to-top {
+  margin-bottom: 0 !important;
+}
+
+.footer-minimal-bar .footer-live-status {
+  padding: 0.75rem 1.35rem;
+  font-size: 0.72rem;
 }
 
 .footer-clean-col {
@@ -2145,17 +2153,10 @@ html {
 }
 
 /* Responsividade do Rodapé Minimalista */
-@media (max-width: 960px) {
-  .footer-minimal-grid {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 2.25rem;
-    padding-top: 2.75rem;
-    padding-bottom: 2.75rem;
-  }
-
-  .footer-clean-col--contact {
-    align-items: flex-start;
+@media (max-width: 640px) {
+  .footer-minimal-bar {
+    justify-content: center;
+    padding-top: 2rem;
   }
 }
 
