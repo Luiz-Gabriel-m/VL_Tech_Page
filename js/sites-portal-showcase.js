@@ -1,8 +1,8 @@
 /* ==========================================================================
-   SITES PORTAL SHOWCASE — Editorial Minimalista Premium (Sem Ruído / Sem Caixas)
-   - Palco limpo com alto respiro visual após atravessar o Glyph Portal "SITES"
-   - 4 formatos com troca sedosa (opacity/y via GSAP): Landing Pages,
-     Institucionais, Sites 3D e Performance 99+
+   SITES PORTAL SHOWCASE — Editorial Visual Minimalista Premium
+   - Palco limpo com arte 3D autoral + tipografia monumental + 3 números + CTA
+   - 4 formatos com troca sedosa (opacity/transform via GSAP):
+     Landing Pages · Institucionais · Sites 3D · Performance
    - Zero innerHTML · Zero WebGL extra · 100% GPU compositor
    ========================================================================== */
 
@@ -16,11 +16,13 @@ const SITE_MODES = {
     label: 'LANDING PAGES',
     bgWord: 'LANDING',
     title: 'FEITAS PARA CONVERTER.',
-    subtitle: 'Design exclusivo focado em transformar visitas em conversas reais.',
+    subtitle: 'Design exclusivo focado em gerar clientes reais.',
+    img: 'assets/images/sites-portal/landing-pages.jpg',
+    imgAlt: 'Arte 3D minimalista representando Landing Pages de alta conversão VL Tech',
     stats: [
       { val: '5–12 DIAS', label: 'Entrega' },
       { val: '99+', label: 'PageSpeed' },
-      { val: '100% SEU', label: 'Código nativo' },
+      { val: '100% SEU', label: 'Código' },
     ],
     ctaHref:
       'https://wa.me/5535997362208?text=Ol%C3%A1%2C%20quero%20criar%20uma%20Landing%20Page%20com%20a%20VL%20Tech',
@@ -31,12 +33,14 @@ const SITE_MODES = {
     index: '02',
     label: 'INSTITUCIONAIS',
     bgWord: 'MARCA',
-    title: 'PRESENÇA DE ALTO PADRÃO.',
-    subtitle: 'Posicionamento editorial sob medida do celular ao monitor 4K.',
+    title: 'PRESENÇA DE ELITE.',
+    subtitle: 'Posicionamento sob medida do celular ao 4K.',
+    img: 'assets/images/sites-portal/institucionais.jpg',
+    imgAlt: 'Arte 3D arquitetônica representando Sites Institucionais VL Tech',
     stats: [
-      { val: '4K & MOBILE', label: 'Responsivo' },
-      { val: '99.98%', label: 'Uptime CDN' },
-      { val: '1:1', label: 'Direto com sócios' },
+      { val: '4K & MOBILE', label: 'Telas' },
+      { val: '99.98%', label: 'Uptime' },
+      { val: '1:1', label: 'Com sócios' },
     ],
     ctaHref:
       'https://wa.me/5535997362208?text=Ol%C3%A1%2C%20quero%20criar%20um%20site%20institucional%20com%20a%20VL%20Tech',
@@ -47,12 +51,14 @@ const SITE_MODES = {
     index: '03',
     label: 'SITES 3D',
     bgWord: 'WEBGL',
-    title: 'ESTÉTICA NÍVEL AWWWARDS.',
-    subtitle: 'WebGL, 3D interativo e motion fluido em 60/120fps sem travar.',
+    title: 'ESTÉTICA AWWWARDS.',
+    subtitle: '3D interativo e motion fluido em 60/120fps.',
+    img: 'assets/images/sites-portal/sites-3d.jpg',
+    imgAlt: 'Escultura 3D em vidro fumê representando Sites 3D WebGL VL Tech',
     stats: [
-      { val: '120 FPS', label: 'Fluidez GPU' },
+      { val: '120 FPS', label: 'Fluidez' },
       { val: 'ZERO', label: 'Templates' },
-      { val: '3D REAL', label: 'Three.js + GSAP' },
+      { val: 'WEBGL', label: 'Three.js' },
     ],
     ctaHref:
       'https://wa.me/5535997362208?text=Ol%C3%A1%2C%20quero%20um%20site%203D%20exclusivo%20com%20a%20VL%20Tech',
@@ -63,11 +69,13 @@ const SITE_MODES = {
     index: '04',
     label: 'PERFORMANCE',
     bgWord: 'SPEED',
-    title: 'VELOCIDADE INSTANTÂNEA.',
-    subtitle: 'Código enxuto para abrir em menos de 1s e ranquear no Google.',
+    title: 'ABERTURA INSTANTÂNEA.',
+    subtitle: 'Código nativo para abrir em < 1s e ranquear no Google.',
+    img: 'assets/images/sites-portal/performance.jpg',
+    imgAlt: 'Prisma aerodinâmico 3D representando Performance 99+ e SEO VL Tech',
     stats: [
-      { val: '< 0.8s', label: 'Abertura 4G' },
-      { val: 'SEO', label: 'Semântico' },
+      { val: '< 0.8s', label: 'LCP 4G' },
+      { val: 'SEO', label: 'Google' },
       { val: 'SSL A+', label: 'Blindado' },
     ],
     ctaHref:
@@ -81,6 +89,8 @@ export function initSitesPortalShowcase() {
   if (!stage) return null;
 
   const bgWordEl = stage.querySelector('#sitesPortalBgWord');
+  const visualWrap = stage.querySelector('#sitesVisualFrame');
+  const visualImg = stage.querySelector('#sitesPortalImg');
   const heroBlock = stage.querySelector('#sitesEditorialCenter');
   const kickerEl = stage.querySelector('#sitesPortalBadge');
   const titleEl = stage.querySelector('#sitesPortalTitle');
@@ -116,6 +126,10 @@ export function initSitesPortalShowcase() {
   function renderMode(mode, animate = true) {
     const apply = () => {
       if (bgWordEl) bgWordEl.textContent = mode.bgWord;
+      if (visualImg) {
+        visualImg.src = mode.img;
+        visualImg.alt = mode.imgAlt;
+      }
       if (kickerEl) kickerEl.textContent = `${mode.index} / ${mode.label}`;
       if (titleEl) titleEl.textContent = mode.title;
       if (subEl) subEl.textContent = mode.subtitle;
@@ -137,11 +151,12 @@ export function initSitesPortalShowcase() {
       );
     }
 
-    gsap.killTweensOf(heroBlock);
+    const targets = [visualWrap, heroBlock].filter(Boolean);
+    gsap.killTweensOf(targets);
     gsap
       .timeline()
-      .to(heroBlock, { opacity: 0, y: 10, duration: 0.14, ease: 'power2.in', force3D: true, onComplete: apply })
-      .to(heroBlock, { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out', force3D: true });
+      .to(targets, { opacity: 0, y: 8, duration: 0.14, ease: 'power2.in', force3D: true, onComplete: apply })
+      .to(targets, { opacity: 1, y: 0, duration: 0.34, ease: 'power3.out', stagger: 0.05, force3D: true });
   }
 
   function setMode(key, userTriggered = false) {

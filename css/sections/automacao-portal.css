@@ -540,6 +540,42 @@
   justify-content: center;
 }
 
+.sites-editorial-split {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.8rem, 4.5vw, 4.5rem);
+}
+
+.sites-visual-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a0a0c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 32px 70px rgba(0, 0, 0, 0.72);
+  will-change: transform, opacity;
+}
+
+.sites-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sites-visual-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 84% 84% at 50% 50%, transparent 56%, rgba(10, 10, 12, 0.72) 100%);
+}
+
 .sites-bg-word {
   position: absolute;
   inset: 0;
@@ -553,7 +589,7 @@
   line-height: 0.85;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.038);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -565,10 +601,9 @@
   z-index: 5;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(1rem, 2.2vh, 1.65rem);
-  max-width: 780px;
+  align-items: flex-start;
+  text-align: left;
+  gap: clamp(0.85rem, 1.9vh, 1.35rem);
   will-change: transform, opacity;
 }
 
@@ -585,8 +620,8 @@
   margin: 0;
   font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
   font-weight: 400;
-  font-size: clamp(2.8rem, 6.8vw, 5.6rem);
-  line-height: 0.92;
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  line-height: 0.94;
   letter-spacing: -0.01em;
   text-transform: uppercase;
   color: #ffffff;
@@ -594,33 +629,34 @@
 
 .sites-subline {
   margin: 0;
-  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-  line-height: 1.55;
+  font-size: clamp(0.92rem, 1.15vw, 1.06rem);
+  line-height: 1.5;
   font-weight: 400;
-  color: rgba(248, 248, 252, 0.68);
-  max-width: 44ch;
+  color: rgba(248, 248, 252, 0.64);
+  max-width: 34ch;
 }
 
 .sites-stats-strip {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(1.6rem, 4.5vw, 3.8rem);
-  margin-top: 0.45rem;
-  padding-top: 1.4rem;
+  justify-content: flex-start;
+  gap: clamp(1.4rem, 3.2vw, 2.8rem);
+  margin-top: 0.35rem;
+  padding-top: 1.2rem;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
 }
 
 .sites-stat {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.28rem;
+  align-items: flex-start;
+  gap: 0.24rem;
 }
 
 .sites-stat__val {
   font-family: 'Anton', Impact, sans-serif;
-  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
   line-height: 1;
   letter-spacing: 0.02em;
   color: #ffffff;
@@ -628,18 +664,18 @@
 
 .sites-stat__label {
   font-family: var(--font-mono, monospace);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(248, 248, 252, 0.46);
+  color: rgba(248, 248, 252, 0.45);
 }
 
 .sites-luxe-cta {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 0.5rem;
-  padding: 0.78rem 1.7rem;
+  margin-top: 0.45rem;
+  padding: 0.76rem 1.65rem;
   border-radius: 999px;
   background: var(--gp-accent);
   color: #ffffff;
@@ -659,6 +695,32 @@
   box-shadow: 0 14px 36px rgba(255, 30, 38, 0.52);
 }
 
+@media (max-width: 900px) {
+  .sites-editorial-split {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    justify-items: center;
+  }
+
+  .sites-visual-frame {
+    max-width: 440px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .sites-editorial-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .sites-stats-strip {
+    justify-content: center;
+  }
+
+  .sites-stat {
+    align-items: center;
+  }
+}
+
 @media (max-width: 767px) {
   .gp-automacao {
     height: calc(100svh + 950px);
@@ -666,13 +728,17 @@
   }
 
   .sites-tab-btn {
-    padding: 0.42rem 0.76rem;
+    padding: 0.42rem 0.74rem;
     font-size: 0.6rem;
   }
 
+  .sites-visual-frame {
+    max-width: 310px;
+  }
+
   .sites-stats-strip {
-    gap: 1.4rem;
-    padding-top: 1rem;
+    gap: 1.35rem;
+    padding-top: 0.9rem;
   }
 }
 

@@ -24,11 +24,11 @@ import { initTiltHat } from './animations/tilt-hat.js';
 import { initTechHero } from './tech-hero-3d.js?v=9.2';
 import { initHeroStickerHeadline } from './hero-sticker-headline.js?v=7.4';
 import { initPartnersTech } from './partners-tech.js?v=9.2';
-import { initResponsiveShowcase } from './responsive-showcase.js?v=9.0';
+import { initResponsiveShowcase } from './responsive-showcase.js?v=9.1';
 import { initDiferenciaisTunnel } from './diferenciais-tunnel.js?v=9.1';
 import { initAutomacaoPortal } from './automacao-portal.js?v=9.3';
-import { initSitesPortalShowcase } from './sites-portal-showcase.js?v=1.1';
-import { initWhyChooseWall } from './why-choose-wall.js?v=8.8';
+import { initSitesPortalShowcase } from './sites-portal-showcase.js?v=1.2';
+import { initWhyChooseWall } from './why-choose-wall.js?v=8.9';
 import { initBadge3D } from './badge-3d.js?v=9.1';
 
 /**

@@ -417,15 +417,13 @@ export function initResponsiveShowcase() {
     if (activeMetaEl) {
       const redSpan = document.createElement('span');
       redSpan.className = 'text-red';
-      redSpan.textContent = project.comingSoon
-        ? 'PRÓXIMO PROJETO VL TECH'
-        : 'OTIMIZADO MONITOR & MOBILE';
+      redSpan.textContent = project.comingSoon ? 'EM BREVE' : '4K & MOBILE';
       activeMetaEl.replaceChildren(document.createTextNode(`${project.category} · `), redSpan);
     }
     if (optTagEl) {
       const strong = document.createElement('strong');
-      strong.textContent = project.comingSoon ? 'EM BREVE' : 'HERO AO VIVO';
-      const suffix = project.comingSoon ? ' · VAGA ABERTA' : ' · OTIMIZADO MONITOR';
+      strong.textContent = project.comingSoon ? 'EM BREVE' : 'AO VIVO';
+      const suffix = project.comingSoon ? ' · VL TECH' : ' · 4K';
       optTagEl.replaceChildren(strong, document.createTextNode(suffix));
     }
     if (visitLink) {
