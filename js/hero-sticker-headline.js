@@ -56,30 +56,30 @@ const STICKER_AI = svgUri(
 
 const WORDS = [
   {
-    word: 'SOFTWARE',
-    alt: 'Engenharia de Software VL Tech',
-    sticker: STICKER_CODE,
+    word: 'CONVERSÃO',
+    alt: 'Sites focados em conversão VL Tech',
+    sticker: STICKER_AI,
     spin: false,
     tilt: -7,
   },
   {
-    word: 'PROJETOS',
+    word: 'IMPACTO',
     alt: 'Logotipo Oficial VL Tech',
     sticker: 'assets/logo/vl-logo.jpg',
     spin: false,
     tilt: 6,
   },
   {
-    word: 'PRODUTOS',
-    alt: 'Experiências 3D WebGL',
+    word: 'AUTORIDADE',
+    alt: 'Sites 3D WebGL de Alta Performance',
     sticker: STICKER_3D,
     spin: true,
     tilt: -5,
   },
   {
-    word: 'AUTOMAÇÃO',
-    alt: 'Automações Inteligentes e IA',
-    sticker: STICKER_AI,
+    word: 'RESULTADO',
+    alt: 'Código limpo e alta velocidade VL Tech',
+    sticker: STICKER_CODE,
     spin: false,
     tilt: 8,
   },
@@ -151,7 +151,7 @@ export function initHeroStickerHeadline() {
   let timerId = null;
 
   function updateIndicators(idx) {
-    if (srText) srText.textContent = `CRIAMOS ${WORDS[idx].word}`;
+    if (srText) srText.textContent = `SITES DE ${WORDS[idx].word}`;
     dots.forEach((dot, i) => {
       const isActive = i === idx;
       dot.classList.toggle('is-active', isActive);

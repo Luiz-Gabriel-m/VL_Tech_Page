@@ -80,7 +80,7 @@ function interior(context, char, font) {
 }
 
 export function initAutomacaoPortal() {
-  const section = document.getElementById('automacao');
+  const section = document.getElementById('sites') || document.getElementById('automacao');
   if (!section) return null;
 
   const pin = section.querySelector('[data-gp-pin]');
@@ -101,7 +101,7 @@ export function initAutomacaoPortal() {
     return null;
   }
 
-  const text = (section.dataset.gpWord || 'AUTOMAÇÃO').trim().normalize('NFC');
+  const text = (section.dataset.gpWord || 'SITES').trim().normalize('NFC');
   const focusChar = (section.dataset.gpFocusChar || '').trim().normalize('NFC');
   const interactive = section.dataset.gpInteractive !== 'false';
   const fontFamily = section.dataset.gpFont || DEFAULT_FONT;

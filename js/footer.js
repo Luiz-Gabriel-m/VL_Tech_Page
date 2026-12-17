@@ -6,7 +6,7 @@
    ========================================================================== */
 
 import { playClick } from './sound.js';
-import { initFooterPong } from './footer-pong.js?v=7.6';
+import { initFooterPong } from './footer-pong.js?v=7.7';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const WA_OFFICIAL = '5535997362208';
@@ -165,7 +165,7 @@ export function initFooter() {
       submitBtn.textContent = 'Abrindo contato...';
       submitBtn.disabled = true;
 
-      const message = `Olá, gostaria de receber uma proposta técnica da VL Tech. Meu e-mail corporativo: ${userEmail}`;
+      const message = `Olá, gostaria de solicitar um orçamento para criar um site com a VL Tech. Meu e-mail: ${userEmail}`;
       const waUrl = `https://wa.me/${WA_OFFICIAL}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 

@@ -17,18 +17,18 @@ import { initCustomCursor } from './cursor.js?v=9.2';
 import { initNavigation } from './navigation.js?v=7.6';
 import { initFounderSwitch } from './founder-switch.js?v=1.3';
 import { initFAQ } from './faq.js';
-import { initFooter } from './footer.js?v=7.7';
+import { initFooter } from './footer.js?v=7.8';
 import { initReveal } from './animations/reveal.js?v=1.1';
 import { initScroll } from './scroll.js?v=6.1';
 import { initTiltHat } from './animations/tilt-hat.js';
 import { initTechHero } from './tech-hero-3d.js?v=9.2';
-import { initHeroStickerHeadline } from './hero-sticker-headline.js?v=7.3';
-import { initPartnersTech } from './partners-tech.js?v=9.1';
+import { initHeroStickerHeadline } from './hero-sticker-headline.js?v=7.4';
+import { initPartnersTech } from './partners-tech.js?v=9.2';
 import { initResponsiveShowcase } from './responsive-showcase.js?v=9.0';
 import { initDiferenciaisTunnel } from './diferenciais-tunnel.js?v=9.1';
-import { initAutomacaoPortal } from './automacao-portal.js?v=9.2';
-import { initAutomacaoRobot } from './automacao-robot-3d.js?v=9.2';
-import { initWhyChooseWall } from './why-choose-wall.js?v=8.6';
+import { initAutomacaoPortal } from './automacao-portal.js?v=9.3';
+import { initSitesPortalShowcase } from './sites-portal-showcase.js?v=1.1';
+import { initWhyChooseWall } from './why-choose-wall.js?v=8.8';
 import { initBadge3D } from './badge-3d.js?v=9.1';
 
 /**
@@ -54,10 +54,10 @@ const MOTION_MODULES = [
   ['tiltHat', initTiltHat],                             // gatilho tilt-hat (se presente)
   ['diferenciaisTunnel', initDiferenciaisTunnel],       // #diferenciais · Túnel 3D (logo após Hero)
   ['responsiveShowcase', initResponsiveShowcase],       // #responsividade · STICKY
-  ['automacaoPortal', initAutomacaoPortal],             // #automacao · GlyphPortal ("AUTOMAÇÃO")
-  ['automacaoRobot', initAutomacaoRobot],               // #automacao · Robozinho 3D Three.js
+  ['automacaoPortal', initAutomacaoPortal],             // #sites · GlyphPortal ("SITES")
+  ['sitesPortalShowcase', initSitesPortalShowcase],     // #sites · Painel Editorial Interativo de Sites (sem robô 3D)
   ['whyChooseWall', initWhyChooseWall],                 // #porque-escolher · ScrollPortraitWall
-  ['partnersTech', initPartnersTech],                   // #produtos · Catálogo 3D Auto-Animado
+  ['partnersTech', initPartnersTech],                   // #produtos · Catálogo 3D de Tipos de Sites
   ['badge3D', initBadge3D],                       // #socios-scrolly · Crachá 3D Co-Founders
   ['reveal', initReveal],                         // gatilhos genéricos (sem pin)
   ['scroll', initScroll],                         // galeria / manifesto (sem pin)

@@ -159,7 +159,7 @@ export function initFooterPong() {
 
   const LINES = [
     { text: 'VL TECH', accentFirstWord: true },
-    { text: 'ENGENHARIA DE SOFTWARE', accentFirstWord: false },
+    { text: 'CRIACAO DE SITES', accentFirstWord: false },
   ];
 
   let width = 0;
