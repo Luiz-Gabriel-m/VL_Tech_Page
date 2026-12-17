@@ -2048,9 +2048,12 @@ html {
   color: rgba(255, 255, 255, 0.2);
 }
 
-.status-uptime {
+.status-uptime,
+.status-clock {
   color: var(--accent-red, #FF1E26);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
 }
 
 /* Coluna 2: Navegação Limpa */
